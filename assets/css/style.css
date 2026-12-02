@@ -452,6 +452,14 @@ svg.doodle circle { fill: currentColor; stroke: none; }
 .cal-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 28px; margin-top: 30px; }
 .cal-legend li { display: inline-flex; align-items: center; gap: 10px; font-size: .97rem; color: var(--chalk-2); }
 .cal-legend i { width: 14px; height: 14px; border-radius: 4px; background: var(--c); flex: none; }
+.cal-hours {
+  display: flex; align-items: center; gap: 10px;
+  width: fit-content; max-width: 100%; margin: 22px auto 0; padding: 10px 20px;
+  border: 1.5px dashed var(--line-board); border-radius: 18px;
+  color: var(--chalk-2); font-size: .97rem; line-height: 1.7;
+}
+.cal-hours .i { color: var(--accent-light); flex: none; }
+.cal-hours b { color: var(--chalk); font-weight: 700; white-space: nowrap; }
 
 /* ---------- Trainers ---------- */
 .trainers { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
@@ -893,6 +901,7 @@ svg.doodle circle { fill: currentColor; stroke: none; }
   .js .hero-meta li:nth-child(1) { animation-delay: .6s; }
   .js .hero-meta li:nth-child(2) { animation-delay: .7s; }
   .js .hero-meta li:nth-child(3) { animation-delay: .8s; }
+  .js .hero-meta li:nth-child(4) { animation-delay: .9s; }
   .js .hero-actions .btn { animation: heroFadeUp .7s cubic-bezier(.2, .8, .2, 1) backwards paused; }
   .js .hero-actions .btn:nth-child(1) { animation-delay: .85s; }
   .js .hero-actions .btn:nth-child(2) { animation-delay: .95s; }

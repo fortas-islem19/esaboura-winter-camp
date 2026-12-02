@@ -334,7 +334,7 @@
   (function countdown() {
     var box = $('[data-countdown]');
     if (!box) { return; }
-    var target = Date.parse(CFG.campStart || '2026-12-17T08:00:00+01:00');
+    var target = Date.parse(CFG.campStart || '2026-12-17T08:30:00+01:00');
     if (isNaN(target)) { box.hidden = true; return; }
     var parts = {
       days: $('[data-cd="days"]', box),
