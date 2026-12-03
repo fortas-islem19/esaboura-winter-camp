@@ -195,12 +195,11 @@
     if (a) { track('Contact', { content_name: FORM_LABEL }); }
   });
 
-  /* ---------- معلومات الدفع: CCP / بريدي موب / نقدًا ---------- */
+  /* ---------- معلومات الدفع: CCP / بريدي موب ---------- */
   var PAY = CFG.payment || {};
   var PAY_METHODS = [
     { key: 'ccp', tab: 'الحساب البريدي', name: 'الحساب البريدي CCP', icon: 'i-mail', title: 'الدفع عبر الحساب البريدي الجاري (CCP)', ok: hasValue(PAY.ccp) },
-    { key: 'baridimob', tab: 'بريدي موب', name: 'بريدي موب (BaridiMob)', icon: 'i-phone', title: 'الدفع عبر تطبيق بريدي موب (BaridiMob)', ok: hasValue(PAY.rib) },
-    { key: 'cash', tab: 'نقدًا (كاش)', name: 'نقدًا (كاش)', icon: 'i-cash', title: 'الدفع نقدًا (كاش)', ok: true }
+    { key: 'baridimob', tab: 'بريدي موب', name: 'بريدي موب (BaridiMob)', icon: 'i-phone', title: 'الدفع عبر تطبيق بريدي موب (BaridiMob)', ok: hasValue(PAY.rib) }
   ].filter(function (m) { return m.ok; });
 
   function esc(v) {
@@ -229,10 +228,7 @@
       return '<dl class="pay-fields">' + payField('RIB', '', PAY.rib, 'rib') + holder + '</dl>' +
         paySteps(['حوّل المبلغ من تطبيق بريدي موب إلى الـ RIB أعلاه.', 'التقط صورة لوصل التحويل.', 'أرسل الصورة عبر واتساب للتحقق وتأكيد مقعدك.']);
     }
-    var place = hasValue(PAY.cashPlace) ? String(PAY.cashPlace).trim() : 'مقر مدرسة السبورة — سطيف';
-    var map = hasValue(CONTACT.mapUrl) ? ' <a href="' + esc(CONTACT.mapUrl) + '" target="_blank" rel="noopener">الخريطة</a>' : '';
-    return '<dl class="pay-fields"><div class="pay-field"><dt>المكان</dt><dd><span>' + esc(place) + '</span>' + map + '</dd></div></dl>' +
-      paySteps(['راسلنا عبر واتساب لتحديد موعد الدفع.', 'ادفع المبلغ نقدًا في مقر المدرسة واستلم وصلك.', 'يُؤكَّد مقعدك فور الدفع.']);
+    return '';
   }
   function renderPayWidget(box, selected) {
     if (!PAY_METHODS.length) { box.hidden = true; return null; }
@@ -334,7 +330,7 @@
   (function countdown() {
     var box = $('[data-countdown]');
     if (!box) { return; }
-    var target = Date.parse(CFG.campStart || '2026-12-17T08:00:00+01:00');
+    var target = Date.parse(CFG.campStart || '2026-12-17T08:30:00+01:00');
     if (isNaN(target)) { box.hidden = true; return; }
     var parts = {
       days: $('[data-cd="days"]', box),
@@ -747,17 +743,16 @@
     var waLabel = waBtn ? $('[data-wa-label]', waBtn) : null;
     function updateWa(key) {
       if (!wa || !waBtn) { return; }
-      var cash = key === 'cash';
       waBtn.href = waLink(
         'السلام عليكم، سجّلت في ' + FORM_LABEL + ' بمدرسة السبورة سطيف' +
-        (cash ? '، وأودّ تحديد موعد للدفع نقدًا.' : '، وهذه صورة وصل الدفع.') + '\n' +
+        '، وهذه صورة وصل الدفع.\n' +
         'الاسم: ' + name + '\n' +
         'الهاتف: ' + phoneVal + '\n' +
         'الدورات: ' + courses.split(' + ').join('، ') +
         (value > 0 ? '\nالمبلغ: ' + formatPrice(value) : '') + '\n' +
         'طريقة الدفع: ' + payMethodName(key)
       );
-      if (waLabel) { waLabel.textContent = cash ? 'راسلنا عبر واتساب لتحديد موعد الدفع' : 'أرسل صورة الوصل عبر واتساب'; }
+      if (waLabel) { waLabel.textContent = 'أرسل صورة الوصل عبر واتساب'; }
       waBtn.hidden = false;
     }
     var payBox = $('[data-pay-success]', successBox);
