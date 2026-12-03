@@ -638,7 +638,7 @@ svg.doodle circle { fill: currentColor; stroke: none; }
 .amount-due small { font-size: .82rem; opacity: .9; text-align: center; }
 
 .paybox { text-align: start; border: 1px solid var(--line); border-radius: 18px; background: #fff; color: var(--ink); overflow: hidden; }
-.pay-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; padding: 6px; background: var(--paper-2); }
+.pay-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; padding: 6px; background: var(--paper-2); }
 .pay-tab {
   display: flex; flex-direction: column; align-items: center; gap: 4px;
   padding: 10px 6px; border: 0; border-radius: 12px; background: transparent; cursor: pointer;
@@ -679,7 +679,7 @@ svg.doodle circle { fill: currentColor; stroke: none; }
 
 /* Payment method choice in the form */
 .paymethod-field { border: 0; padding: 0; margin: 4px 0 18px; }
-.paymethod-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.paymethod-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
 .popt { position: relative; display: block; cursor: pointer; }
 .popt input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
 .popt-box {
