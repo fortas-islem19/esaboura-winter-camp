@@ -26,6 +26,7 @@ assets/js/config.js   ← الإعدادات (الملف الوحيد الذي �
 assets/js/main.js     سلوك الصفحة والاستمارة والبيكسل
 assets/img/           شعار السبورة (بنفسجي وأبيض)، الأيقونات، صورة المعاينة (og-image.jpg)
 assets/img/trainers/  صور المؤطّرين (مربّعة 320×320)
+assets/img/gallery/   معرض «من دوراتنا السابقة»: gNN.jpg كاملة (تُفتح عند النقر) وgNN-sm.jpg مصغّرة (عرضها 600)
 api/capi.js           دالة Vercel لإرسال الأحداث إلى Meta Conversions API
 ```
 
@@ -117,6 +118,7 @@ api/capi.js           دالة Vercel لإرسال الأحداث إلى Meta Co
 1. أضف معلومات التواصل والأسعار في `assets/js/config.js`.
 2. عند ربط نطاق خاص، استبدل `esaboura-winter-camp.vercel.app` به في `og:url` و`og:image` و`canonical` داخل `index.html`.
 3. لتغيير صورة مؤطّر: استبدل ملفه في `assets/img/trainers/` بصورة مربّعة بالاسم نفسه.
+4. لإضافة صورة إلى المعرض: ضع نسختيها في `assets/img/gallery/` (الكاملة بعرض 1280 أو أقل، والمصغّرة بعرض 600)، وانسخ سطر `<a class="gl-item">` في قسم `#gallery` داخل `index.html` وعدّل المسارين ونص `alt` وقيمة `height` للمصغّرة.
 
 **الهوية البصرية:** لون الشعار الرسمي `#8E12DE`، ومتغيّرات الألوان في أعلى `assets/css/style.css`.
 
