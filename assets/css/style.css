@@ -422,6 +422,23 @@ svg.doodle circle { fill: currentColor; stroke: none; }
   padding: 3px 10px; border-radius: 8px; font-size: .78rem; font-weight: 600; line-height: 1.5;
   background: var(--c-soft); color: var(--c-strong); border: 1px solid color-mix(in srgb, var(--c) 30%, transparent);
 }
+.projects-sub { margin: -6px 0 14px; color: var(--ink-2); font-size: .95rem; }
+.projects { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.project {
+  padding: 16px; border-radius: 16px; background: var(--c-soft);
+  border: 1px solid color-mix(in srgb, var(--c) 30%, transparent);
+}
+.project-num {
+  display: inline-grid; place-items: center; width: 34px; height: 34px; margin-bottom: 10px; border-radius: 10px;
+  background: var(--c-strong); color: #fff; font-family: var(--font-display); font-weight: 800; font-size: .85rem;
+}
+.project h5 { margin: 0 0 6px; font-family: var(--font-display); font-size: 1rem; font-weight: 700; line-height: 1.45; }
+.project p { color: var(--ink-2); font-size: .9rem; line-height: 1.7; }
+@media (max-width: 1100px) {
+  .projects { grid-template-columns: 1fr; }
+  .project { display: grid; grid-template-columns: auto 1fr; column-gap: 12px; }
+  .project-num { grid-row: span 2; margin-bottom: 0; }
+}
 .course-for + .course-for { margin-top: 10px; }
 .course-for { margin-top: 24px; padding: 14px 18px; border-radius: 14px; background: var(--paper); color: var(--ink-2); font-size: .96rem; }
 .course-for b { color: var(--c-strong); }
