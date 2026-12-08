@@ -315,6 +315,85 @@
     }).observe(section);
   })();
 
+  /* ---------- معرض صور الدورات السابقة ---------- */
+  (function gallery() {
+    var grid = $('[data-gallery]');
+    if (!grid) { return; }
+    var items = $$('.gl-item', grid);
+    var more = $('[data-gallery-more]');
+    if (more) {
+      more.addEventListener('click', function () {
+        grid.classList.add('is-all');
+        more.parentNode.hidden = true;
+      });
+    }
+
+    var box = $('[data-lightbox]');
+    if (!box || typeof box.showModal !== 'function') { return; } // دونه: الرابط يفتح الصورة كاملة
+    var img = $('.lb-img', box);
+    var text = $('.lb-text', box);
+    var count = $('.lb-count', box);
+    var current = 0;
+    var lastFocus = null;
+
+    function show(i) {
+      current = (i + items.length) % items.length;
+      var link = items[current];
+      var thumb = $('img', link);
+      var alt = thumb ? thumb.getAttribute('alt') : '';
+      img.classList.add('is-loading');
+      img.onload = function () { img.classList.remove('is-loading'); };
+      img.src = link.getAttribute('href');
+      if (img.complete) { img.classList.remove('is-loading'); }
+      img.alt = alt;
+      text.textContent = alt;
+      count.textContent = (current + 1) + ' / ' + items.length;
+      [1, -1].forEach(function (step) { // تحميل الصورتين المجاورتين مسبقًا
+        (new Image()).src = items[(current + step + items.length) % items.length].getAttribute('href');
+      });
+    }
+    function open(i) {
+      lastFocus = document.activeElement;
+      show(i);
+      document.documentElement.classList.add('lb-open');
+      box.showModal();
+    }
+    function close() { box.close(); }
+
+    items.forEach(function (link, i) {
+      link.addEventListener('click', function (e) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) { return; }
+        e.preventDefault();
+        open(i);
+      });
+    });
+    box.addEventListener('close', function () {
+      document.documentElement.classList.remove('lb-open');
+      if (lastFocus && typeof lastFocus.focus === 'function') { lastFocus.focus({ preventScroll: true }); }
+    });
+    $('[data-lb-close]', box).addEventListener('click', close);
+    $('[data-lb-next]', box).addEventListener('click', function () { show(current + 1); });
+    $('[data-lb-prev]', box).addEventListener('click', function () { show(current - 1); });
+    box.addEventListener('click', function (e) {
+      if (e.target === box || e.target.classList.contains('lb-figure')) { close(); }
+    });
+    box.addEventListener('keydown', function (e) { // اتجاه الصفحة من اليمين: السهم الأيسر للتالية
+      if (e.key === 'ArrowLeft') { e.preventDefault(); show(current + 1); }
+      else if (e.key === 'ArrowRight') { e.preventDefault(); show(current - 1); }
+    });
+    var x0 = null, y0 = null;
+    box.addEventListener('touchstart', function (e) {
+      x0 = e.touches[0].clientX; y0 = e.touches[0].clientY;
+    }, { passive: true });
+    box.addEventListener('touchend', function (e) {
+      if (x0 === null) { return; }
+      var dx = e.changedTouches[0].clientX - x0;
+      var dy = e.changedTouches[0].clientY - y0;
+      x0 = null;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) { show(current + (dx > 0 ? 1 : -1)); }
+    });
+  })();
+
   /* ---------- السنة في التذييل ---------- */
   $$('[data-year]').forEach(function (el) { el.textContent = String(new Date().getFullYear()); });
 

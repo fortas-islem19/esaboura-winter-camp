@@ -103,6 +103,8 @@
   <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8.6" r="4.4"/><path d="M3 23c.9-5.6 4.5-8.4 9-8.4s8.1 2.8 9 8.4z"/></symbol>
   <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></symbol>
   <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 13l9 5 9-5"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
 </svg>
 
 <a class="skip-link" href="#register">انتقل مباشرة إلى استمارة التسجيل</a>
@@ -117,6 +119,7 @@
       <a href="#program">البرنامج</a>
       <a href="#calendar">الرزنامة</a>
       <a href="#trainers">المؤطّرون</a>
+      <a href="#gallery">معرض الصور</a>
       <a href="#reviews">آراء المشاركين</a>
       <a href="#faq">الأسئلة الشائعة</a>
     </nav>
@@ -505,6 +508,35 @@
   </section>
 
   <!-- ===== لمن المخيم + ماذا يتضمّن ===== -->
+  <!-- ===== من دوراتنا السابقة: معرض الصور ===== -->
+  <!-- الصور في assets/img/gallery/: gNN.jpg (كاملة، تُفتح عند النقر) وgNN-sm.jpg (مصغّرة، عرضها 600 بكسل) -->
+  <section class="section section-alt gallery" id="gallery" aria-labelledby="gallery-title">
+    <div class="container">
+      <header class="section-head" data-reveal>
+        <p class="eyebrow">من دوراتنا السابقة</p>
+        <h2 id="gallery-title">لقطات من قاعات التكوين</h2>
+        <p>صور حقيقية من دورات سابقة: ورشات تطبيقية يعمل فيها كل مشارك على حاسوبه بمرافقة المؤطّر.</p>
+      </header>
+      <div class="gl-grid" data-gallery>
+        <a class="gl-item" href="assets/img/gallery/g01.jpg" data-reveal><img src="assets/img/gallery/g01-sm.jpg" alt="صورة جماعية للمؤطّر مع المشاركين" width="600" height="450" loading="lazy" decoding="async"><span class="gl-zoom" aria-hidden="true"><svg class="i"><use href="#i-expand"/></svg></span></a>
+        <a class="gl-item" href="assets/img/gallery/g02.jpg" data-reveal><img src="assets/img/gallery/g02-sm.jpg" alt="قصة الأرنب والسلحفاة مصوّرةً بالذكاء الاصطناعي على حاسوب أحد المشاركين" width="600" height="800" loading="lazy" decoding="async"><span class="gl-zoom" aria-hidden="true"><svg class="i"><use href="#i-expand"/></svg></span></a>
+        <a class="gl-item" href="assets/img/gallery/g03.jpg" data-reveal><img src="assets/img/gallery/g03-sm.jpg" alt="المؤطّر يشرح تصميم شهادة مشاركة، والمتكوّنون يطبّقون على حواسيبهم" width="600" height="450" loading="lazy" decoding="async"><span class="gl-zoom" aria-hidden="true"><svg class="i"><use href="#i-expand"/></svg></span></a>
+        <a class="gl-item" href="assets/img/gallery/g04.jpg" data-reveal><img src="assets/img/gallery/g04-sm.jpg" alt="مشهد من قصة شعبية جزائرية مصوّرة أنجزها أحد المشاركين بالذكاء الاصطناعي" width="600" height="450" loading="lazy" decoding="async"><span class="gl-zoom" aria-hidden="true"><svg class="i"><use href="#i-expand"/></svg></span></a>
+        <a class="gl-item" href="assets/img/gallery/g05.jpg" data-reveal><img src="assets/img/gallery/g05-sm.jpg" alt="المؤطّر يرافق أحد المشاركين على حاسوبه أثناء الورشة" width="600" height="450" loading="lazy" decoding="async"><span class="gl-zoom" aria-hidden="true"><svg class="i"><use href="#i-expand"/></svg></span></a>
+        <a class="gl-item" href="assets/img/gallery/g06.jpg" data-reveal><img src="assets/img/gallery/g06-sm.jpg" alt="شخصيات كرتونية لقصة تعليمية صمّمها أحد المشاركين" width="600" height="800" loading="lazy" decoding="async"><span class="gl-zoom" aria-hidden="true"><svg class="i"><use href="#i-expand"/></svg></span></a>
+        <a class="gl-item" href="assets/img/gallery/g07.jpg" data-reveal><img src="assets/img/gallery/g07-sm.jpg" alt="قصة الصيّاد مصوّرةً بالذكاء الاصطناعي على حاسوب أحد المشاركين" width="600" height="800" loading="lazy" decoding="async"><span class="gl-zoom" aria-hidden="true"><svg class="i"><use href="#i-expand"/></svg></span></a>
+        <a class="gl-item" href="assets/img/gallery/g08.jpg" data-reveal><img src="assets/img/gallery/g08-sm.jpg" alt="المؤطّر أمام المتكوّنين في قاعة التكوين" width="600" height="450" loading="lazy" decoding="async"><span class="gl-zoom" aria-hidden="true"><svg class="i"><use href="#i-expand"/></svg></span></a>
+        <a class="gl-item" href="assets/img/gallery/g09.jpg" data-reveal><img src="assets/img/gallery/g09-sm.jpg" alt="مشاهد كرتونية ولّدها أحد المشاركين أثناء الورشة" width="600" height="800" loading="lazy" decoding="async"><span class="gl-zoom" aria-hidden="true"><svg class="i"><use href="#i-expand"/></svg></span></a>
+        <a class="gl-item" href="assets/img/gallery/g10.jpg" data-reveal><img src="assets/img/gallery/g10-sm.jpg" alt="مشهد الأرنب والسلحفاة على حاسوب أحد المشاركين في قاعة التكوين" width="600" height="800" loading="lazy" decoding="async"><span class="gl-zoom" aria-hidden="true"><svg class="i"><use href="#i-expand"/></svg></span></a>
+        <a class="gl-item" href="assets/img/gallery/g11.jpg" data-reveal><img src="assets/img/gallery/g11-sm.jpg" alt="مشاركان يطبّقان على حاسوبيهما أثناء الورشة" width="600" height="450" loading="lazy" decoding="async"><span class="gl-zoom" aria-hidden="true"><svg class="i"><use href="#i-expand"/></svg></span></a>
+        <a class="gl-item" href="assets/img/gallery/g12.jpg" data-reveal><img src="assets/img/gallery/g12-sm.jpg" alt="صورة جماعية مع المشاركين" width="600" height="450" loading="lazy" decoding="async"><span class="gl-zoom" aria-hidden="true"><svg class="i"><use href="#i-expand"/></svg></span></a>
+        <a class="gl-item" href="assets/img/gallery/g13.jpg" data-reveal><img src="assets/img/gallery/g13-sm.jpg" alt="قاعة التكوين والمشاركون أمام حواسيبهم، وعلى الشاشة مشاهد مولّدة بالذكاء الاصطناعي" width="600" height="450" loading="lazy" decoding="async"><span class="gl-zoom" aria-hidden="true"><svg class="i"><use href="#i-expand"/></svg></span></a>
+        <a class="gl-item" href="assets/img/gallery/g14.jpg" data-reveal><img src="assets/img/gallery/g14-sm.jpg" alt="شرح المؤطّر في قاعة التكوين والمشاركون يتابعون على حواسيبهم" width="600" height="450" loading="lazy" decoding="async"><span class="gl-zoom" aria-hidden="true"><svg class="i"><use href="#i-expand"/></svg></span></a>
+      </div>
+      <p class="gl-more"><button type="button" class="btn btn-outline" data-gallery-more>عرض كل الصور (14) <svg class="i" aria-hidden="true"><use href="#i-chevron"/></svg></button></p>
+    </div>
+  </section>
+
   <!-- ===== آراء المشاركين (من تعليقاتهم على صفحة السبورة في فيسبوك) ===== -->
   <section class="section board reviews" id="reviews" aria-labelledby="reviews-title">
     <span class="rv-blob rv-blob-a" aria-hidden="true"></span>
@@ -924,6 +956,17 @@
 
 <!-- زر واتساب العائم (يظهر عند ضبط الرقم في config.js) -->
 <a class="wa-float" data-contact="whatsapp-float" hidden target="_blank" rel="noopener" aria-label="راسلنا عبر واتساب"><svg class="i" aria-hidden="true"><use href="#i-whatsapp"/></svg></a>
+
+<!-- عارض الصور (يُفتح عند النقر على صورة من المعرض) -->
+<dialog class="lightbox" aria-label="صور من الدورات السابقة" data-lightbox>
+  <figure class="lb-figure">
+    <img class="lb-img" src="data:," alt="">
+    <figcaption class="lb-cap"><span class="lb-text"></span><span class="lb-count" dir="ltr"></span></figcaption>
+  </figure>
+  <button type="button" class="lb-btn lb-close" aria-label="إغلاق" data-lb-close><svg class="i" aria-hidden="true"><use href="#i-close"/></svg></button>
+  <button type="button" class="lb-btn lb-prev" aria-label="الصورة السابقة" data-lb-prev><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+  <button type="button" class="lb-btn lb-next" aria-label="الصورة التالية" data-lb-next><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+</dialog>
 
 </body>
 </html>
