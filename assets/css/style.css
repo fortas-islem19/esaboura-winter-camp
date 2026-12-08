@@ -254,6 +254,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .hc-date { font-size: .85rem; font-weight: 700; color: var(--c-strong); }
 .hc-list strong { font-family: var(--font-display); font-weight: 700; font-size: 1.04rem; margin: 2px 0; }
 .hc-who { font-size: .88rem; color: var(--ink-2); }
+.hc-tbd { margin-top: 12px; font-size: .8rem; font-weight: 500; color: var(--ink-3); text-align: center; }
+.hc-tbd::before { content: "* "; color: var(--c1-strong); font-weight: 700; }
 .hc-note {
   position: absolute; inset-inline-end: -14px; bottom: -30px;
   font-family: var(--font-chalk); font-size: 1.55rem; color: var(--gold);
@@ -361,6 +363,7 @@ svg.doodle circle { fill: currentColor; stroke: none; }
 .course-meta li { display: flex; align-items: center; gap: 10px; font-size: .97rem; color: var(--ink-2); }
 .course-meta .i { color: var(--c-strong); }
 .course-meta b { color: var(--ink); font-weight: 700; }
+.course-meta .tbd { display: block; margin-top: 2px; font-size: .8rem; font-weight: 500; color: var(--c-strong); }
 .course-trainers { padding-top: 16px; border-top: 1px dashed color-mix(in srgb, var(--c-strong) 35%, transparent); display: grid; gap: 10px; }
 .ct-label { font-size: .82rem; font-weight: 600; color: var(--ink-3); }
 .ct-name { display: flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 700; font-size: 1rem; }
@@ -414,6 +417,28 @@ svg.doodle circle { fill: currentColor; stroke: none; }
 .module h5 { margin: 0; font-family: var(--font-display); font-size: 1.06rem; font-weight: 700; line-height: 1.4; }
 .module .topics { gap: 8px 24px; }
 .module .topics li { font-size: .94rem; }
+.module-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+.module-tags span {
+  padding: 3px 10px; border-radius: 8px; font-size: .78rem; font-weight: 600; line-height: 1.5;
+  background: var(--c-soft); color: var(--c-strong); border: 1px solid color-mix(in srgb, var(--c) 30%, transparent);
+}
+.projects-sub { margin: -6px 0 14px; color: var(--ink-2); font-size: .95rem; }
+.projects { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.project {
+  padding: 16px; border-radius: 16px; background: var(--c-soft);
+  border: 1px solid color-mix(in srgb, var(--c) 30%, transparent);
+}
+.project-num {
+  display: inline-grid; place-items: center; width: 34px; height: 34px; margin-bottom: 10px; border-radius: 10px;
+  background: var(--c-strong); color: #fff; font-family: var(--font-display); font-weight: 800; font-size: .85rem;
+}
+.project h5 { margin: 0 0 6px; font-family: var(--font-display); font-size: 1rem; font-weight: 700; line-height: 1.45; }
+.project p { color: var(--ink-2); font-size: .9rem; line-height: 1.7; }
+@media (max-width: 1100px) {
+  .projects { grid-template-columns: 1fr; }
+  .project { display: grid; grid-template-columns: auto 1fr; column-gap: 12px; }
+  .project-num { grid-row: span 2; margin-bottom: 0; }
+}
 .course-for + .course-for { margin-top: 10px; }
 .course-for { margin-top: 24px; padding: 14px 18px; border-radius: 14px; background: var(--paper); color: var(--ink-2); font-size: .96rem; }
 .course-for b { color: var(--c-strong); }
@@ -433,7 +458,13 @@ svg.doodle circle { fill: currentColor; stroke: none; }
 
 /* ---------- Calendar ---------- */
 .cal { max-width: 1180px; margin: 0 auto; }
-.cal-grid { display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: 8px; }
+.cal-grid { display: grid; grid-template-columns: auto repeat(9, minmax(0, 1fr)); gap: 8px; }
+.cal-rl {
+  grid-column: 1; align-self: center; padding-inline-end: 4px;
+  font-size: .78rem; font-weight: 700; line-height: 1.35; color: var(--chalk-3); text-align: start;
+}
+.day.day-tbd { border-style: dashed; }
+.day.day-split { border-color: rgba(251, 248, 255, .35); background: linear-gradient(135deg, color-mix(in srgb, var(--c1) 14%, transparent) 50%, color-mix(in srgb, var(--c2) 14%, transparent) 50%); }
 .day.day-free { border: 1.5px dashed var(--line-board); background: transparent; opacity: .55; }
 .day {
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
@@ -460,6 +491,8 @@ svg.doodle circle { fill: currentColor; stroke: none; }
 }
 .cal-hours .i { color: var(--accent-light); flex: none; }
 .cal-hours b { color: var(--chalk); font-weight: 700; white-space: nowrap; }
+.cal-tbd { margin: 16px auto 0; max-width: 40em; text-align: center; font-size: .92rem; color: var(--chalk-2); }
+.cal-tbd::before { content: "* "; color: var(--accent-light); font-weight: 700; }
 
 /* ---------- معرض صور الدورات السابقة ---------- */
 .gl-grid { columns: 4; column-gap: 16px; }
@@ -675,6 +708,22 @@ html.lb-open { overflow: hidden; }
 .copt input:checked + .copt-box .copt-check .i { opacity: 1; }
 .copt input:focus-visible + .copt-box { outline: 3px solid var(--accent); outline-offset: 2px; }
 .courses-field.is-invalid .copt-box { border-color: rgba(179, 38, 30, .55); }
+
+.consent {
+  display: flex; align-items: flex-start; gap: 12px; cursor: pointer;
+  padding: 14px; border-radius: 14px; background: var(--brand-50);
+  border: 1.5px solid #ddd2ec; transition: border-color .18s, background-color .18s;
+  font-size: .94rem; line-height: 1.6; color: var(--ink-2);
+}
+.consent:hover { border-color: var(--brand-400); }
+.consent input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+.consent strong { color: var(--ink); font-weight: 700; }
+.consent input:checked + .copt-check { background: var(--brand); border-color: var(--brand); }
+.consent input:checked + .copt-check .i { opacity: 1; }
+.consent input:focus-visible + .copt-check { outline: 3px solid var(--accent); outline-offset: 2px; }
+.consent:has(input:checked) { border-color: var(--brand); }
+.consent-field { position: relative; }
+.consent-field.is-invalid .consent { border-color: var(--danger); background: #fff5f4; }
 
 .hp { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
 
@@ -893,7 +942,7 @@ html.lb-open { overflow: hidden; }
 
 @media (max-width: 720px) {
   .cal-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .bar { display: none; }
+  .bar, .cal-rl, .cal-corner { display: none; }
   .day { background: color-mix(in srgb, var(--c) 16%, transparent); }
 }
 

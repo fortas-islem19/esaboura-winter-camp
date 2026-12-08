@@ -95,6 +95,7 @@
 
   /* ---------- الإعدادات: الأسعار ---------- */
   var PRICES = CFG.prices || {};
+  var COURSE_KEYS = ['writing', 'powerbi', 'digital']; // الدورات المنفردة (دون باقة all)
   function priceNumber(v) {
     var n = Number(String(v).replace(/[^\d.]/g, ''));
     return isFinite(n) && n > 0 ? n : 0;
@@ -116,7 +117,7 @@
   // باقة المخيم كاملاً: السعر الأصلي (مجموع الدورات) ومقدار التوفير
   (function bundleSavings() {
     var bundle = priceNumber(PRICES.all || 0);
-    var sum = priceNumber(PRICES.writing || 0) + priceNumber(PRICES.datascience || 0) + priceNumber(PRICES.digital || 0);
+    var sum = COURSE_KEYS.reduce(function (t, k) { return t + priceNumber(PRICES[k] || 0); }, 0);
     if (!bundle || sum <= bundle) { return; }
     var was = $('[data-price-was]');
     var save = $('[data-price-save]');
@@ -587,6 +588,13 @@
     status: $('#f-status', form)
   };
   var coursesField = $('.courses-field', form);
+  var laptopBox = $('#f-laptop', form);
+  var laptopField = laptopBox ? laptopBox.closest('.field') : null;
+  if (laptopBox) {
+    laptopBox.addEventListener('change', function () {
+      if (laptopBox.checked) { clearError(laptopField, $('#e-laptop'), laptopBox); }
+    });
+  }
   var payMethodField = $('.paymethod-field', form);
   $$('input[name="payment_method"]', form).forEach(function (r) {
     r.addEventListener('change', function () { clearError(payMethodField, $('#e-paymethod')); });
@@ -614,7 +622,7 @@
     return singles.filter(function (b) { return b.checked; }).map(function (b) { return b.value; });
   }
   function selectedKeys() {
-    if (allBox && allBox.checked) { return ['writing', 'datascience', 'digital']; }
+    if (allBox && allBox.checked) { return COURSE_KEYS.slice(); }
     return singles.filter(function (b) { return b.checked; }).map(function (b) { return b.getAttribute('data-course'); });
   }
   function syncCourses() {
@@ -705,6 +713,10 @@
     if (payMethodField && !form.querySelector('input[name="payment_method"]:checked')) {
       setError(payMethodField, $('#e-paymethod'), 'اختر طريقة الدفع.');
       if (!firstInvalid) { firstInvalid = form.querySelector('input[name="payment_method"]'); }
+    }
+    if (laptopBox && !laptopBox.checked) {
+      setError(laptopField, $('#e-laptop'), 'إحضار الحاسوب المحمول إلزامي: يرجى تأكيد التعهّد للمتابعة.', laptopBox);
+      if (!firstInvalid) { firstInvalid = laptopBox; }
     }
     if (firstInvalid) {
       firstInvalid.focus({ preventScroll: true });
