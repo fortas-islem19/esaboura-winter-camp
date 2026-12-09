@@ -254,8 +254,6 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .hc-date { font-size: .85rem; font-weight: 700; color: var(--c-strong); }
 .hc-list strong { font-family: var(--font-display); font-weight: 700; font-size: 1.04rem; margin: 2px 0; }
 .hc-who { font-size: .88rem; color: var(--ink-2); }
-.hc-tbd { margin-top: 12px; font-size: .8rem; font-weight: 500; color: var(--ink-3); text-align: center; }
-.hc-tbd::before { content: "* "; color: var(--c1-strong); font-weight: 700; }
 .hc-note {
   position: absolute; inset-inline-end: -14px; bottom: -30px;
   font-family: var(--font-chalk); font-size: 1.55rem; color: var(--gold);
@@ -363,7 +361,6 @@ svg.doodle circle { fill: currentColor; stroke: none; }
 .course-meta li { display: flex; align-items: center; gap: 10px; font-size: .97rem; color: var(--ink-2); }
 .course-meta .i { color: var(--c-strong); }
 .course-meta b { color: var(--ink); font-weight: 700; }
-.course-meta .tbd { display: block; margin-top: 2px; font-size: .8rem; font-weight: 500; color: var(--c-strong); }
 .course-trainers { padding-top: 16px; border-top: 1px dashed color-mix(in srgb, var(--c-strong) 35%, transparent); display: grid; gap: 10px; }
 .ct-label { font-size: .82rem; font-weight: 600; color: var(--ink-3); }
 .ct-name { display: flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 700; font-size: 1rem; }
@@ -458,13 +455,7 @@ svg.doodle circle { fill: currentColor; stroke: none; }
 
 /* ---------- Calendar ---------- */
 .cal { max-width: 1180px; margin: 0 auto; }
-.cal-grid { display: grid; grid-template-columns: auto repeat(9, minmax(0, 1fr)); gap: 8px; }
-.cal-rl {
-  grid-column: 1; align-self: center; padding-inline-end: 4px;
-  font-size: .78rem; font-weight: 700; line-height: 1.35; color: var(--chalk-3); text-align: start;
-}
-.day.day-tbd { border-style: dashed; }
-.day.day-split { border-color: rgba(251, 248, 255, .35); background: linear-gradient(135deg, color-mix(in srgb, var(--c1) 14%, transparent) 50%, color-mix(in srgb, var(--c2) 14%, transparent) 50%); }
+.cal-grid { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 8px; }
 .day.day-free { border: 1.5px dashed var(--line-board); background: transparent; opacity: .55; }
 .day {
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
@@ -491,8 +482,6 @@ svg.doodle circle { fill: currentColor; stroke: none; }
 }
 .cal-hours .i { color: var(--accent-light); flex: none; }
 .cal-hours b { color: var(--chalk); font-weight: 700; white-space: nowrap; }
-.cal-tbd { margin: 16px auto 0; max-width: 40em; text-align: center; font-size: .92rem; color: var(--chalk-2); }
-.cal-tbd::before { content: "* "; color: var(--accent-light); font-weight: 700; }
 
 /* ---------- معرض صور الدورات السابقة ---------- */
 .gl-grid { columns: 4; column-gap: 16px; }
@@ -575,7 +564,7 @@ html.lb-open { overflow: hidden; }
 }
 
 /* ---------- Trainers ---------- */
-.trainers { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+.trainers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; max-width: 1000px; margin-inline: auto; }
 .trainer {
   display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px;
   padding: 34px 22px 28px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
@@ -709,21 +698,14 @@ html.lb-open { overflow: hidden; }
 .copt input:focus-visible + .copt-box { outline: 3px solid var(--accent); outline-offset: 2px; }
 .courses-field.is-invalid .copt-box { border-color: rgba(179, 38, 30, .55); }
 
-.consent {
-  display: flex; align-items: flex-start; gap: 12px; cursor: pointer;
-  padding: 14px; border-radius: 14px; background: var(--brand-50);
-  border: 1.5px solid #ddd2ec; transition: border-color .18s, background-color .18s;
-  font-size: .94rem; line-height: 1.6; color: var(--ink-2);
+/* ملاحظة الحاسوب المحمول (باللون الأحمر) */
+.form-alert {
+  display: flex; align-items: flex-start; gap: 10px; margin: 4px 0 18px; padding: 12px 14px;
+  border-radius: 14px; background: #fff1f0; border: 1.5px solid rgba(179, 38, 30, .35);
+  color: var(--danger); font-size: .95rem; font-weight: 600; line-height: 1.6;
 }
-.consent:hover { border-color: var(--brand-400); }
-.consent input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
-.consent strong { color: var(--ink); font-weight: 700; }
-.consent input:checked + .copt-check { background: var(--brand); border-color: var(--brand); }
-.consent input:checked + .copt-check .i { opacity: 1; }
-.consent input:focus-visible + .copt-check { outline: 3px solid var(--accent); outline-offset: 2px; }
-.consent:has(input:checked) { border-color: var(--brand); }
-.consent-field { position: relative; }
-.consent-field.is-invalid .consent { border-color: var(--danger); background: #fff5f4; }
+.form-alert .i { flex: none; width: 22px; height: 22px; margin-top: 1px; }
+.form-alert b { font-weight: 800; }
 
 .hp { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
 
@@ -912,7 +894,7 @@ html.lb-open { overflow: hidden; }
 /* ---------- Responsive ---------- */
 @media (max-width: 1080px) {
   .features { grid-template-columns: repeat(2, 1fr); }
-  .trainers { grid-template-columns: repeat(2, 1fr); }
+  .trainers { gap: 16px; }
   .course { grid-template-columns: 290px minmax(0, 1fr); }
   .course-main { padding: 32px 30px; }
   .topics { grid-template-columns: 1fr; }
@@ -942,7 +924,7 @@ html.lb-open { overflow: hidden; }
 
 @media (max-width: 720px) {
   .cal-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .bar, .cal-rl, .cal-corner { display: none; }
+  .bar { display: none; }
   .day { background: color-mix(in srgb, var(--c) 16%, transparent); }
 }
 
@@ -970,6 +952,7 @@ html.lb-open { overflow: hidden; }
   .bundle { padding: 22px 20px; }
   .bundle .btn { width: 100%; }
   .trainers { grid-template-columns: 1fr 1fr; gap: 14px; }
+  .trainer:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 7px); }
   .trainer { padding: 26px 12px 20px; }
   .avatar { width: 96px; height: 96px; }
   .brand-mark { height: 34px; }
