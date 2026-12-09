@@ -749,6 +749,11 @@ html.lb-open { overflow: hidden; }
 .success-courses { margin-top: 14px !important; padding: 12px 16px; border-radius: 12px; background: var(--paper); font-size: .95rem; }
 .success-courses:empty { display: none; }
 .success-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 26px; }
+.success-actions .btn { white-space: normal; text-align: center; max-width: 100%; }
+@media (max-width: 480px) {
+  /* على الهاتف: الزرّان بعرض كامل فوق بعضهما، ويلتفّ النص الطويل بدل أن يوسّع الصفحة */
+  .success-actions .btn { flex: 1 1 100%; padding-inline: 16px; font-size: .96rem; }
+}
 
 /* ---------- Payment ---------- */
 .amount-due {
@@ -783,7 +788,8 @@ html.lb-open { overflow: hidden; }
 @media (max-width: 640px) { .pay-panel { padding: 12px; } }
 .pay-field dd > span { font-weight: 700; }
 .pay-field dd a { font-size: .85rem; font-weight: 600; color: var(--brand); }
-@media (max-width: 360px) { .pay-field bdi { white-space: normal; overflow-wrap: anywhere; } }
+/* الشاشات الضيقة: نصغّر الخط كي يبقى الـ RIB (20 رقمًا) في سطر واحد، والكسر احتياط لما هو أضيق */
+@media (max-width: 360px) { .pay-field bdi { font-size: .92rem; letter-spacing: 0; white-space: normal; overflow-wrap: anywhere; } }
 .pay-steps { display: grid; gap: 8px; margin: 14px 0 0; padding: 0; counter-reset: paystep; }
 .pay-steps li { display: flex; align-items: flex-start; gap: 10px; counter-increment: paystep; font-size: .92rem; line-height: 1.6; color: var(--ink-2); }
 .pay-steps li::before {
@@ -920,7 +926,7 @@ html.lb-open { overflow: hidden; }
   .hero { padding: calc(var(--header-h) + 36px) 0 84px; }
   .hero-grid { grid-template-columns: 1fr; gap: 56px; }
   .hero-card { max-width: 520px; width: 100%; margin-inline: auto; }
-  .register-grid { grid-template-columns: 1fr; gap: 40px; }
+  .register-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; } /* minmax: لا يتّسع العمود أكثر من الشاشة مهما كان المحتوى */
   .stats-grid { grid-template-columns: repeat(2, 1fr); }
   .stat:nth-child(3) { border-inline-start: 0; }
   .stat:nth-child(n+3) { border-top: 1px solid var(--line); }
