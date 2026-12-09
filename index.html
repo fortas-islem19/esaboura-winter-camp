@@ -855,6 +855,13 @@
           <input type="hidden" name="fbclid" value="">
           <input type="hidden" name="amount_due" value="">
 
+          <!-- المبلغ الذي سيدفعه المسجّل: يُحدَّث فور اختيار الدورات (main.js) -->
+          <div class="form-total is-empty" data-form-total aria-live="polite" hidden>
+            <span class="ft-label">المبلغ الذي ستدفعه</span>
+            <b class="ft-amount" data-total-value>—</b>
+            <span class="ft-detail"><span data-total-detail>اختر دورة أو أكثر ليظهر المبلغ.</span><s class="ft-was" data-total-was hidden></s><span class="price-note" data-total-save hidden></span></span>
+          </div>
+
           <button type="submit" class="btn btn-accent btn-lg btn-block btn-submit">
             <span class="btn-label">أرسل طلب التسجيل</span>
             <span class="spinner" aria-hidden="true"></span>

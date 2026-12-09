@@ -709,6 +709,18 @@ html.lb-open { overflow: hidden; }
 
 .hp { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
 
+/* المبلغ الذي سيدفعه المسجّل (فوق زر الإرسال) */
+.form-total {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px;
+  margin: 8px 0 14px; padding: 14px 18px; border-radius: 16px;
+  background: var(--brand-50); border: 1.5px solid var(--brand-300);
+}
+.form-total[hidden] { display: none; }
+.ft-label { font-weight: 700; color: var(--ink); font-size: 1rem; white-space: nowrap; }
+.ft-amount { font-family: var(--font-display); font-weight: 800; font-size: 1.75rem; line-height: 1.15; color: var(--brand-700); white-space: nowrap; }
+.ft-detail { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: .88rem; color: var(--ink-2); }
+.ft-was { color: var(--ink-3); white-space: nowrap; }
+.form-total.is-empty .ft-amount { color: var(--ink-3); }
 .btn-submit { margin-top: 8px; position: relative; }
 .btn-submit .spinner {
   display: none; width: 20px; height: 20px; border-radius: 50%;

@@ -622,6 +622,45 @@
     var list = selectedCourses();
     coursesHidden.value = list.join(' + ');
     if (list.length) { clearError(coursesField, $('#e-courses')); }
+    updateTotal();
+  }
+
+  /* --- المبلغ الذي سيدفعه المسجّل (فوق زر الإرسال) --- */
+  var totalBox = $('[data-form-total]', form);
+  var COUNT_WORDS = ['', 'دورة واحدة', 'دورتان', 'الدورات الثلاث'];
+  function updateTotal() {
+    if (!totalBox) { return; }
+    var keys = selectedKeys();
+    var total = leadValue();
+    var sum = keys.reduce(function (t, k) { return t + priceNumber(PRICES[k]); }, 0);
+    var valueEl = $('[data-total-value]', totalBox);
+    var wasEl = $('[data-total-was]', totalBox);
+    var saveEl = $('[data-total-save]', totalBox);
+    var detailEl = $('[data-total-detail]', totalBox);
+    var empty = !keys.length || !(total > 0);
+    totalBox.classList.toggle('is-empty', empty);
+    if (empty) {
+      valueEl.textContent = '—';
+      detailEl.textContent = 'اختر دورة أو أكثر ليظهر المبلغ.';
+      wasEl.hidden = true;
+      saveEl.hidden = true;
+      return;
+    }
+    valueEl.textContent = formatPrice(total);
+    detailEl.textContent = (allBox && allBox.checked) ? 'المخيم كاملاً (الدورات الثلاث)' : (COUNT_WORDS[keys.length] || keys.length + ' دورات');
+    var saved = sum - total;
+    wasEl.hidden = saveEl.hidden = !(saved > 0);
+    if (saved > 0) {
+      wasEl.textContent = formatPrice(sum);
+      saveEl.textContent = 'وفّرت ' + formatPrice(saved);
+    }
+  }
+  // يظهر الصندوق فقط إن ضُبطت أسعار الدورات في config.js
+  if (totalBox && COURSE_KEYS.some(function (k) { return priceNumber(PRICES[k]) > 0; })) {
+    totalBox.hidden = false;
+    updateTotal();
+    // المتصفح قد يستعيد الخانات المحدّدة عند الرجوع إلى الصفحة
+    window.addEventListener('pageshow', function () { syncCourses(); });
   }
   if (allBox) {
     allBox.addEventListener('change', function () {
