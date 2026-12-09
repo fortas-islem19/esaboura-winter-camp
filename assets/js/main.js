@@ -588,13 +588,6 @@
     status: $('#f-status', form)
   };
   var coursesField = $('.courses-field', form);
-  var laptopBox = $('#f-laptop', form);
-  var laptopField = laptopBox ? laptopBox.closest('.field') : null;
-  if (laptopBox) {
-    laptopBox.addEventListener('change', function () {
-      if (laptopBox.checked) { clearError(laptopField, $('#e-laptop'), laptopBox); }
-    });
-  }
   var payMethodField = $('.paymethod-field', form);
   $$('input[name="payment_method"]', form).forEach(function (r) {
     r.addEventListener('change', function () { clearError(payMethodField, $('#e-paymethod')); });
@@ -713,10 +706,6 @@
     if (payMethodField && !form.querySelector('input[name="payment_method"]:checked')) {
       setError(payMethodField, $('#e-paymethod'), 'اختر طريقة الدفع.');
       if (!firstInvalid) { firstInvalid = form.querySelector('input[name="payment_method"]'); }
-    }
-    if (laptopBox && !laptopBox.checked) {
-      setError(laptopField, $('#e-laptop'), 'إحضار الحاسوب المحمول إلزامي: يرجى تأكيد التعهّد للمتابعة.', laptopBox);
-      if (!firstInvalid) { firstInvalid = laptopBox; }
     }
     if (firstInvalid) {
       firstInvalid.focus({ preventScroll: true });
