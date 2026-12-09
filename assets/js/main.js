@@ -333,6 +333,7 @@
     if (!box || typeof box.showModal !== 'function') { return; } // دونه: الرابط يفتح الصورة كاملة
     var img = $('.lb-img', box);
     var text = $('.lb-text', box);
+    var place = $('.lb-place', box);
     var count = $('.lb-count', box);
     var current = 0;
     var lastFocus = null;
@@ -348,6 +349,11 @@
       if (img.complete) { img.classList.remove('is-loading'); }
       img.alt = alt;
       text.textContent = alt;
+      if (place) { // مكان الدورة (data-place) قبل وصف الصورة
+        var where = link.getAttribute('data-place') || '';
+        $('span', place).textContent = where;
+        place.hidden = !where;
+      }
       count.textContent = (current + 1) + ' / ' + items.length;
       [1, -1].forEach(function (step) { // تحميل الصورتين المجاورتين مسبقًا
         (new Image()).src = items[(current + step + items.length) % items.length].getAttribute('href');
