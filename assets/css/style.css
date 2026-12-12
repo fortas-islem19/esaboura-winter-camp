@@ -453,6 +453,38 @@ svg.doodle circle { fill: currentColor; stroke: none; }
 .bundle-text p { color: var(--ink-2); }
 .bundle-text .course-price { margin-top: 6px; }
 
+/* الأستاذ الرقمي في الجزائر العاصمة */
+.algiers {
+  --c: var(--brand); --c-strong: var(--brand-700); --c-soft: var(--brand-100);
+  margin-top: 28px; padding: 28px 30px; border-radius: 22px;
+  background: var(--brand-50); border: 1.5px solid var(--brand-300);
+  scroll-margin-top: 90px;
+}
+.algiers-head { display: flex; gap: 18px; align-items: flex-start; }
+.algiers-icon { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 16px; background: var(--brand-gradient); color: #fff; flex: none; }
+.algiers-icon .i { width: 28px; height: 28px; }
+.algiers-kicker { font-family: var(--font-display); font-weight: 700; font-size: .92rem; color: var(--brand-600); }
+.algiers h3 { font-size: 1.3rem; font-weight: 800; margin: 2px 0 6px; }
+.algiers-lead { color: var(--ink-2); }
+.algiers-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 20px; }
+.ag-card { display: flex; flex-direction: column; gap: 8px; padding: 20px; border-radius: 18px; background: var(--card); border: 1px solid var(--line, #e7e0ef); }
+.ag-name { font-family: var(--font-display); font-weight: 800; color: var(--brand-700); }
+.ag-date { display: flex; align-items: center; gap: 8px; font-size: 1.12rem; }
+.ag-date .i, .ag-line .i { color: var(--brand-600); flex: none; }
+.ag-line { display: flex; align-items: center; gap: 8px; color: var(--ink-2); font-size: .95rem; }
+.ag-card .btn { margin-top: auto; align-self: stretch; justify-content: center; white-space: normal; text-align: center; }
+.ag-card .ag-line + .btn { margin-top: 10px; }
+.algiers-note { margin-top: 16px; color: var(--ink-2); font-size: .95rem; }
+.algiers-note b { color: var(--brand-700); white-space: nowrap; }
+.course-alt { display: flex; align-items: center; gap: 8px; margin-top: 12px; font-size: .9rem; font-weight: 700; color: var(--c-strong, var(--brand-700)); text-decoration: underline; text-underline-offset: 3px; }
+.course-alt .i { flex: none; }
+@media (max-width: 640px) {
+  .algiers { padding: 20px 16px; }
+  .algiers-head { flex-direction: column; gap: 12px; }
+  .algiers-icon { width: 46px; height: 46px; border-radius: 14px; }
+  .algiers-groups { grid-template-columns: minmax(0, 1fr); }
+}
+
 /* ---------- Calendar ---------- */
 .cal { max-width: 1180px; margin: 0 auto; }
 .cal-grid { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 8px; }

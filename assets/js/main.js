@@ -93,6 +93,13 @@
   }
 
 
+  /* ---------- نقرات التسجيل في فوجي الجزائر العاصمة (صفحة خارجية) ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll('[data-algiers]'), function (a) {
+    a.addEventListener('click', function () {
+      track('AlgiersGroupClick', { content_name: 'الأستاذ الرقمي - الجزائر العاصمة', group: a.getAttribute('data-algiers') }, { custom: true });
+    });
+  });
+
   /* ---------- الإعدادات: الأسعار ---------- */
   var PRICES = CFG.prices || {};
   var COURSE_KEYS = ['writing', 'powerbi', 'digital']; // الدورات المنفردة (دون باقة all)
